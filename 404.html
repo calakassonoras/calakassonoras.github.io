@@ -1,5 +1,63 @@
-<h1>Calakas Sonoras - 404</h1>
-<p>Este sitio es muy nuevo, y esta pagina no esta disponible en este momento. Vuelve a consultar mas tarde porfaaa</p>
-<p><a href="./">Home</a></p>
-<br>
-<img src="./resources/enconstruccion_4.gif" />
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title data-i18n="title.404">Calakas Sonoras — Page not found</title>
+    <!-- Root-absolute paths: GitHub Pages serves this page for any missing URL, at any depth. -->
+    <link rel="stylesheet" href="/resources/site.css" />
+    <style>
+        html {
+            background: #111;
+            min-height: 100%;
+        }
+
+        .text-container {
+            text-align: center;
+        }
+
+        .text-container p {
+            text-indent: 0;
+        }
+
+        .text-container img {
+            width: min(100%, 32rem);
+        }
+
+        .home-link {
+            display: inline-block;
+            margin-top: 0.5rem;
+            color: #fff;
+            font-size: 1.1rem;
+            text-underline-offset: 0.25em;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <nav class="navbar" aria-label="Main">
+            <ul>
+                <li><a href="/" data-i18n="nav.home">HOME</a></li>
+                <li><a href="/about" data-i18n="nav.about">ABOUT</a></li>
+                <li><a href="/gallery" data-i18n="nav.gallery">GALLERY</a></li>
+                <li><a href="/contact" data-i18n="nav.contact">CONTACT</a></li>
+                <li class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label">
+                    <button type="button" data-set-lang="en" aria-pressed="true" lang="en" title="English" aria-label="English">🇺🇸</button>
+                    <button type="button" data-set-lang="es" aria-pressed="false" lang="es" title="Español" aria-label="Español">🇲🇽</button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <main class="text-container">
+        <h1 data-i18n="404.heading">Page not found</h1>
+        <p data-i18n="404.text">This site is brand new, and this page isn't available right now. Check back later, pleaseee!</p>
+        <a class="home-link" href="/" data-i18n="404.home">Back to home</a>
+        <img src="/resources/enconstruccion_4.gif" width="791" height="460" alt="Under construction" data-i18n-attr="alt:404.gifAlt" />
+    </main>
+    <script src="/resources/i18n.js"></script>
+</body>
+
+</html>

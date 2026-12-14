@@ -1,0 +1,184 @@
+/* Shared styles */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --text: #f0f0f0;
+    color-scheme: dark;
+}
+
+body {
+    font-family: sans-serif;
+    color: var(--text);
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: rgba(0, 0, 0, 0.45);
+    pointer-events: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+/* ---------- navbar ---------- */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    font-size: clamp(1rem, 0.55rem + 1.6vw, 1.5rem);
+}
+
+.navbar {
+    display: flex;
+    width: 100%;
+    justify-content: space-evenly;
+}
+
+.navbar ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: 0.5rem 1rem;
+    width: 100%;
+    list-style: none;
+}
+
+.navbar a {
+    color: #fff;
+    text-decoration: none;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+    text-underline-offset: 0.3em;
+    text-decoration-thickness: 2px;
+}
+
+.navbar a:hover,
+.navbar a[aria-current="page"] {
+    text-decoration: underline;
+}
+
+
+.lang-switch {
+    display: inline-flex;
+    gap: 0.4em;
+}
+
+.lang-switch button {
+    font: inherit;
+    font-size: 0.9em;
+    line-height: 1;
+    background: none;
+    border: 0;
+    padding: 0.2em 0.35em;
+    cursor: pointer;
+    opacity: 0.4;
+    filter: grayscale(1);
+}
+
+.lang-switch button[aria-pressed="true"] {
+    opacity: 1;
+    filter: none;
+    background: #333;
+}
+
+.lang-switch button:not([aria-pressed="true"]):hover {
+    opacity: 0.85;
+    filter: none;
+}
+
+.i18n-ready .lang-switch button {
+    transition: opacity 0.15s, filter 0.15s, background-color 0.15s;
+}
+
+
+.text-container {
+    width: min(90%, 60rem);
+    margin: 0 auto;
+    padding: 1.5rem 0 4rem;
+}
+
+h1,
+h2,
+h3 {
+    text-align: center;
+    color: #fff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+h1 {
+    font-size: clamp(2.25rem, 1.5rem + 3vw, 3rem);
+    margin-bottom: 1.5rem;
+}
+
+.text-container p {
+    font-size: clamp(1rem, 0.9rem + 0.5vw, 1.35rem);
+    line-height: 1.75;
+    text-indent: 2em;
+    margin-bottom: 1em;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.text-container p a {
+    color: #fff;
+    text-underline-offset: 0.2em;
+}
+
+a[href^="sms:"] {
+    white-space: nowrap;
+}
+
+.text-container p a:hover {
+    text-decoration-thickness: 2px;
+}
+
+.text-container img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 2.5rem auto 0;
+}
+
+/* Band members (About) */
+
+.members {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 0.75rem 1.5rem;
+    margin: 2rem auto 0;
+    text-align: center;
+    font-size: clamp(0.95rem, 0.9rem + 0.3vw, 1.15rem);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.members strong {
+    display: block;
+    color: #fff;
+}
+
+.members span {
+    opacity: 0.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}

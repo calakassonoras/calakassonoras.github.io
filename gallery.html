@@ -1,160 +1,233 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 
 <head>
-    <title>Calakas Sonoras — Gallery</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="title.gallery">Calakas Sonoras — Gallery</title>
     <meta name="title" content="Calakas Sonoras — Gallery" />
     <meta property="twitter:title" content="Calakas Sonoras — Gallery" />
     <meta property="og:title" content="Calakas Sonoras — Gallery" />
     <meta property="og:url" content="https://calakassonoras.com/gallery" />
     <meta property="twitter:url" content="https://calakassonoras.com/gallery" />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="es_US" />
     <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:image" content="https://calakassonoras.com/resources/Anniversary_photos/IMG_1122.JPG" />    
+    <meta property="twitter:image" content="https://calakassonoras.com/resources/Anniversary_photos/IMG_1122.JPG" />
     <meta property="og:image" content="https://calakassonoras.com/resources/Anniversary_photos/IMG_1122.JPG" />
     <meta name="description" content='Calakas Sonoras photo gallery' />
     <meta property="twitter:description" content='Calakas Sonoras photo gallery' />
     <meta property="og:description" content='Calakas Sonoras photo gallery' />
+    <link rel="stylesheet" href="resources/site.css" />
     <style>
         html {
-            background: url(resources/Anniversary_photos/crowd-fans-bg.jpg) no-repeat center center fixed;
+            background: #111 url(resources/Anniversary_photos/crowd-fans-bg.jpg) no-repeat center center fixed;
             background-size: cover;
             height: 100%;
             overflow: hidden;
         }
 
+        body {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .gallery {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            padding: 0 0.5rem 6vh;
+        }
+
+        .stage {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+            touch-action: pan-y;
+        }
+
         .large-img {
             aspect-ratio: 16/9;
             object-fit: scale-down;
-            max-width: 70%;
+            width: min(70vw, calc((100vh - 12rem) * 16 / 9));
             height: auto;
+            transition: opacity 0.2s;
         }
 
-        .button {
-            height: 50px;
+        .large-img.is-loading {
+            opacity: 0.35;
+        }
+
+        .gallery-btn {
+            flex: none;
+            display: grid;
+            place-items: center;
             width: 50px;
+            height: 50px;
+            color: #fff;
+            background: transparent;
+            border: 0;
             cursor: pointer;
+            transition: background-color 0.15s;
         }
 
-        .img-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            position: absolute;
-            z-index: 0;
-            top: 10%;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            margin: auto;
+        .gallery-btn:hover {
+            background: #111;
         }
 
-        * {
-            margin: 0px;
-            padding: 0px;
-            box-sizing: border-box;
-        }
-
-        .header {
-            z-index: 1;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px;
-            font-size: x-large;
-        }
-
-        .navbar {
-            display: flex;
+        .gallery-btn svg {
             width: 100%;
-            justify-content: space-evenly;
+            height: 100%;
+            filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.7));
         }
 
-        .navbar ul {
-            display: flex;
-            justify-content: space-evenly;
-            width: 100%;
+        .counter {
+            font-size: 0.95rem;
+            letter-spacing: 0.1em;
+            opacity: 0.8;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+            font-variant-numeric: tabular-nums;
         }
 
-        .navbar ul li {
-            list-style-type: none;
-            display: inline;
-            margin-right: 10px;
-        }
+        @media (max-width: 600px) {
+            .large-img {
+                width: 78vw;
+            }
 
-        .navbar ul li a {
-            font-family: 'Trebuchet MS', sans-serif;
-            color: white;
-            text-decoration: none;
-        }
-
-        .navbar ul li a:hover {
-            text-decoration: underline;
+            .gallery-btn {
+                width: 36px;
+                height: 36px;
+            }
         }
     </style>
 </head>
 
 <body>
     <header class="header">
-        <nav class="navbar">
+        <nav class="navbar" aria-label="Main">
             <ul>
-                <li><a href="./">HOME</a></li>
-                <li><a href="./about">ABOUT</a></li>
-                <li><a href="./gallery">GALLERY</a></li>
+                <li><a href="./" data-i18n="nav.home">HOME</a></li>
+                <li><a href="./about" data-i18n="nav.about">ABOUT</a></li>
+                <li><a href="./gallery" aria-current="page" data-i18n="nav.gallery">GALLERY</a></li>
                 <!-- <li><a href="./">MERCH</a></li> -->
-                <li><a href="./contact">CONTACT</a></li>
+                <li><a href="./contact" data-i18n="nav.contact">CONTACT</a></li>
+                <li class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label">
+                    <button type="button" data-set-lang="en" aria-pressed="true" lang="en" title="English" aria-label="English">🇺🇸</button>
+                    <button type="button" data-set-lang="es" aria-pressed="false" lang="es" title="Español" aria-label="Español">🇲🇽</button>
+                </li>
+            </ul>
         </nav>
     </header>
-    <button></button>
-    <div class="img-container">
-        <img id="gallery-left" class="button"
-            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='1.5' stroke='white' class='size-6'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M15.75 19.5 8.25 12l7.5-7.5' /%3E%3C/svg%3E%0A" />
-	<!-- WARNING: REMEMBER to edit the source of this to also be the first item in the gallery =) -->
-        <img id="gallery-image" class="large-img" src="resources/Anniversary_photos/Yoanna_Rafa.JPG" />
-        <img id="gallery-right" class="button"
-            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='1.5' stroke='white' class='size-6'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='m8.25 4.5 7.5 7.5-7.5 7.5' /%3E%3C/svg%3E%0A" />
-    </div>
+    <main class="gallery">
+        <div class="stage" id="gallery-stage">
+            <button type="button" id="gallery-left" class="gallery-btn" aria-label="Previous photo" data-i18n-attr="aria-label:gallery.prev">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" /></svg>
+            </button>
+            <!-- WARNING: REMEMBER to edit the source of this to also be the first item in the gallery =) -->
+            <img id="gallery-image" class="large-img" src="resources/Anniversary_photos/Yoanna_Rafa.JPG" alt="Calakas Sonoras live" />
+            <button type="button" id="gallery-right" class="gallery-btn" aria-label="Next photo" data-i18n-attr="aria-label:gallery.next">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" /></svg>
+            </button>
+        </div>
+        <p id="gallery-counter" class="counter" aria-live="polite"></p>
+    </main>
+    <script src="resources/i18n.js"></script>
     <script>
         const GALLERY_IMAGES = [
-	    "resources/Anniversary_photos/Yoanna_Rafa.JPG",
-	    "resources/Fates_Aligned_Tattoo_08_26_photos/Fisheye_Yoana_Rafa_Hard_Epic_Photo_colorgrading_LimeScooterTakeoverMKE.jpg",
-	    "resources/Fates_Aligned_Tattoo_08_26_photos/Trent_playing.jpg",
-	    "resources/VivaMKE_photos/Calakas_merch_Nata.jpg",
-	    "resources/VivaMKE_photos/Calakas_GoofyAhhJesus_Nata.jpg",
-	    "resources/Fates_Aligned_Tattoo_08_26_photos/Rafa_throte.jpg",
-	    "resources/Anniversary_photos/IMG_1106.JPG",
-	    "resources/Fates_Aligned_Tattoo_08_26_photos/Rafa_Yoanna_Alsotrentinthebgmakingface.jpg",
-	    "resources/Anniversary_photos/IMG_1117.JPG",
-	    "resources/Anniversary_photos/IMG_1110.JPG",
-	    "resources/Fates_Aligned_Tattoo_08_26_photos/Jesus_stoic.jpg",
-	    "resources/Fates_Aligned_Tattoo_08_26_photos/Yoana_dance.jpg",
-	    "resources/Anniversary_photos/IMG_1120.JPG",
-	    "resources/Fates_Aligned_Tattoo_08_26_photos/Calakas_Pulpa.jpg",
-	    "resources/Anniversary_photos/IMG_1096.JPG",
-	    "resources/Fates_Aligned_Tattoo_08_26_photos/Rafa_headless_guitar.jpg",
-	    "resources/Fates_Aligned_Tattoo_08_26_photos/Yoana_sing.jpg",
-	    "resources/Anniversary_photos/IMG_1105.JPG",
-	    "resources/Fates_Aligned_Tattoo_08_26_photos/Calakas_Rafa.jpg",
-	    "resources/VivaMKE_photos/Calakas_Band_Kid_Photographer.jpg",
-	    "resources/VivaMKE_photos/Calakas_Yoana_Trumpet.jpg",
-	    "resources/Anniversary_photos/IMG_1113.JPG",
-	    "resources/Anniversary_photos/IMG_1122.JPG",
-	    "resources/VivaMKE_photos/Calakas_Jesus_Nata_Fisheye_Band.jpg",
-	    "resources/Fates_Aligned_Tattoo_08_26_photos/Andy_Playing.jpg",
-	    "resources/Anniversary_photos/IMG_1118.JPG",
+            "resources/Anniversary_photos/Yoanna_Rafa.JPG",
+            "resources/Fates_Aligned_Tattoo_08_26_photos/Fisheye_Yoana_Rafa_Hard_Epic_Photo_colorgrading_LimeScooterTakeoverMKE.jpg",
+            "resources/Fates_Aligned_Tattoo_08_26_photos/Trent_playing.jpg",
+            "resources/VivaMKE_photos/Calakas_merch_Nata.jpg",
+            "resources/VivaMKE_photos/Calakas_GoofyAhhJesus_Nata.jpg",
+            "resources/Fates_Aligned_Tattoo_08_26_photos/Rafa_throte.jpg",
+            "resources/Anniversary_photos/IMG_1106.JPG",
+            "resources/Fates_Aligned_Tattoo_08_26_photos/Rafa_Yoanna_Alsotrentinthebgmakingface.jpg",
+            "resources/Anniversary_photos/IMG_1117.JPG",
+            "resources/Fates_Aligned_Tattoo_08_26_photos/Yoana_dance.jpg",
+            "resources/Anniversary_photos/IMG_1120.JPG",
+            "resources/Fates_Aligned_Tattoo_08_26_photos/Calakas_Pulpa.jpg",
+            "resources/Anniversary_photos/IMG_1096.JPG",
+            "resources/Fates_Aligned_Tattoo_08_26_photos/Rafa_headless_guitar.jpg",
+            "resources/Fates_Aligned_Tattoo_08_26_photos/Yoana_sing.jpg",
+            "resources/Anniversary_photos/IMG_1105.JPG",
+            "resources/Fates_Aligned_Tattoo_08_26_photos/Calakas_Rafa.jpg",
+            "resources/VivaMKE_photos/Calakas_Band_Kid_Photographer.jpg",
+            "resources/VivaMKE_photos/Calakas_Yoana_Trumpet.jpg",
+            "resources/Anniversary_photos/IMG_1113.JPG",
+            "resources/Anniversary_photos/IMG_1122.JPG",
+            "resources/VivaMKE_photos/Calakas_Jesus_Nata_Fisheye_Band.jpg",
+            "resources/Fates_Aligned_Tattoo_08_26_photos/Andy_Playing.jpg",
+            "resources/Anniversary_photos/IMG_1118.JPG",
             "resources/calakas-logo-bad.png",
         ];
 
         let CURRENT_IMAGE_INDEX = 0;
-        
-        document.getElementById("gallery-left").addEventListener("click", () => {
-            CURRENT_IMAGE_INDEX = (GALLERY_IMAGES.length + (CURRENT_IMAGE_INDEX - 1)) % GALLERY_IMAGES.length;
-            document.getElementById("gallery-image").src = GALLERY_IMAGES[CURRENT_IMAGE_INDEX];
+
+        const image = document.getElementById("gallery-image");
+        const counter = document.getElementById("gallery-counter");
+        const total = GALLERY_IMAGES.length;
+
+        function preload(index) {
+            new Image().src = GALLERY_IMAGES[(index + total) % total];
+        }
+
+        function updateLabels() {
+            const vars = { n: CURRENT_IMAGE_INDEX + 1, total: total };
+            image.alt = window.i18n.t("gallery.alt", vars);
+            counter.textContent = window.i18n.t("gallery.counter", vars);
+        }
+
+        function show(index) {
+            CURRENT_IMAGE_INDEX = (index + total) % total;
+            const src = GALLERY_IMAGES[CURRENT_IMAGE_INDEX];
+            if (image.getAttribute("src") !== src) {
+                image.classList.add("is-loading");
+                image.src = src;
+            }
+            updateLabels();
+            preload(CURRENT_IMAGE_INDEX + 1);
+            preload(CURRENT_IMAGE_INDEX - 1);
+        }
+
+        image.addEventListener("load", () => image.classList.remove("is-loading"));
+        image.addEventListener("error", () => image.classList.remove("is-loading"));
+
+        document.getElementById("gallery-left").addEventListener("click", () => show(CURRENT_IMAGE_INDEX - 1));
+        document.getElementById("gallery-right").addEventListener("click", () => show(CURRENT_IMAGE_INDEX + 1));
+
+        // Keyboard: left/right arrow keys.
+        document.addEventListener("keydown", (event) => {
+            if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+            if (event.key === "ArrowLeft") show(CURRENT_IMAGE_INDEX - 1);
+            else if (event.key === "ArrowRight") show(CURRENT_IMAGE_INDEX + 1);
         });
 
-        document.getElementById("gallery-right").addEventListener("click", () => {
-            CURRENT_IMAGE_INDEX = (CURRENT_IMAGE_INDEX + 1) % GALLERY_IMAGES.length;
-            document.getElementById("gallery-image").src = GALLERY_IMAGES[CURRENT_IMAGE_INDEX];
-        });
+        // Touch: swipe left/right on the photo.
+        let touchStartX = null;
+        let touchStartY = null;
+        const stage = document.getElementById("gallery-stage");
+        stage.addEventListener("touchstart", (event) => {
+            touchStartX = event.touches[0].clientX;
+            touchStartY = event.touches[0].clientY;
+        }, { passive: true });
+        stage.addEventListener("touchend", (event) => {
+            if (touchStartX === null) return;
+            const dx = event.changedTouches[0].clientX - touchStartX;
+            const dy = event.changedTouches[0].clientY - touchStartY;
+            touchStartX = null;
+            if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(CURRENT_IMAGE_INDEX + (dx < 0 ? 1 : -1));
+        }, { passive: true });
+
+        document.addEventListener("i18n:change", updateLabels);
+        show(0);
     </script>
 </body>
 

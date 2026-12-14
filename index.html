@@ -1,89 +1,72 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 
 <head>
-    <title>Calakas Sonoras — Home</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="title.home">Calakas Sonoras — Home</title>
     <meta name="title" content="Calakas Sonoras — Home" />
-    <meta http-equiv='content-language' content='en-us'>
     <meta property="twitter:title" content="Calakas Sonoras" />
     <meta property="og:url" content="https://calakassonoras.com/" />
     <meta property="twitter:url" content="https://calakassonoras.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Calakas Sonoras" />
+    <meta property="og:locale" content="es_US" />
+    <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:image" content="https://calakassonoras.com/resources/Anniversary_photos/Yoanna_Rafa.JPG" />
     <meta property="twitter:card" content="summary_large_image" />
-    <meta property="og:description" content='CALAKAS SONORAS: rock en español - en vivo - desde Milwaukee, WI. Este es el sitio web oficial para todo lo relacionado con Calakas Sonoras: reservas, información y mucho más.' />
-    <meta property="twitter:description" content='CALAKAS SONORAS: rock en español - en vivo - desde Milwaukee, WI. Este es el sitio web oficial para todo lo relacionado con Calakas Sonoras: reservas, información y mucho más.' />
-    <meta name="description" content='CALAKAS SONORAS: rock en español - en vivo - desde Milwaukee, WI. Este es el sitio web oficial para todo lo relacionado con Calakas Sonoras: reservas, información y mucho más.' />
+    <meta property="og:description" content='CALAKAS SONORAS: rock en español, ska y cumbia - en vivo - desde Milwaukee, WI. Este es el sitio web oficial para todo lo relacionado con Calakas Sonoras: contrataciones, información y mucho más.' />
+    <meta property="twitter:description" content='CALAKAS SONORAS: rock en español, ska y cumbia - en vivo - desde Milwaukee, WI. Este es el sitio web oficial para todo lo relacionado con Calakas Sonoras: contrataciones, información y mucho más.' />
+    <meta name="description" content='CALAKAS SONORAS: rock en español, ska y cumbia - en vivo - desde Milwaukee, WI. Este es el sitio web oficial para todo lo relacionado con Calakas Sonoras: contrataciones, información y mucho más.' />
     <meta property="twitter:image" content="https://calakassonoras.com/resources/Anniversary_photos/Yoanna_Rafa.JPG" />
+    <link rel="stylesheet" href="resources/site.css" />
 
     <style>
         html {
-            background: url(resources/VivaMKE_photos/Calakas_Yoana_Trumpet_Darkened.png) no-repeat center center fixed;
+            background: #111 url(resources/VivaMKE_photos/Calakas_Yoana_Trumpet_Darkened.png) no-repeat center center fixed;
             background-size: cover;
             height: 100%;
             overflow: hidden;
         }
 
-        .large-img {
-            max-width: 30%;
-            height: auto;
+        body {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
         }
 
-        .img-container {
+        .hero {
+            flex: 1;
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
-            position: absolute;
-            z-index: -1;
-            top: 10%;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            margin: auto;
+            gap: 2rem;
+            padding: 0 1rem 8vh;
         }
 
-        * {
-            margin: 0px;
-            padding: 0px;
-            box-sizing: border-box;
+        .large-img {
+            width: clamp(17rem, 30vw, 38rem);
+            max-width: 90vw;
+            height: auto;
+            filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.5));
         }
 
-        .header {
-            /*   background-color: white; 
-   border-bottom: solid; */
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px;
-            font-size: x-large;
-        }
-
-        .navbar {
-            display: flex;
-            width: 100%;
-            justify-content: space-evenly;
-        }
-
-        .navbar ul {
-            display: flex;
-            justify-content: space-evenly;
-            width: 100%;
-        }
-
-        .navbar ul li {
-            list-style-type: none;
-            display: inline;
-            margin-right: 10px;
-        }
-
-        .navbar ul li a {
-            font-family: 'Trebuchet MS', sans-serif;
-            color: white;
+        .cta {
+            font-size: clamp(0.9rem, 0.8rem + 0.4vw, 1.1rem);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #fff;
             text-decoration: none;
+            padding: 0.7em 1.6em;
+            background: #111;
+            transition: background-color 0.15s, color 0.15s;
         }
 
-        .navbar ul li a:hover {
-            text-decoration: underline;
+        .cta:hover,
+        .cta:focus-visible {
+            background: #fff;
+            color: #111;
         }
 
         .computa {
@@ -95,20 +78,28 @@
 
 <body>
     <header class="header">
-        <nav class="navbar">
+        <nav class="navbar" aria-label="Main">
             <ul>
-                <li><a href="./">HOME</a></li>
-                <li><a href="./about">ABOUT</a></li>
-                <li><a href="./gallery">GALLERY</a></li>
+                <li><a href="./" aria-current="page" data-i18n="nav.home">HOME</a></li>
+                <li><a href="./about" data-i18n="nav.about">ABOUT</a></li>
+                <li><a href="./gallery" data-i18n="nav.gallery">GALLERY</a></li>
                 <!-- <li><a href="./">MERCH</a></li> -->
-                <li><a href="./contact">CONTACT</a></li>
+                <li><a href="./contact" data-i18n="nav.contact">CONTACT</a></li>
+                <li class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label">
+                    <button type="button" data-set-lang="en" aria-pressed="true" lang="en" title="English" aria-label="English">🇺🇸</button>
+                    <button type="button" data-set-lang="es" aria-pressed="false" lang="es" title="Español" aria-label="Español">🇲🇽</button>
+                </li>
+            </ul>
         </nav>
     </header>
-    <div class="img-container">
-        <img class="large-img" src="resources/calakas-logo-bad-text.png" alt="Calakas Sonoras: rock en español desde Milwaukee, Wisconsin" />
-        <h1 class="computa">Calakas Sonoras — Home</h1>
-        <p class="computa">The home page for CALAKAS SONORAS, a 7-piece, rock en español performing group from Milwaukee, WI that specializes in live performance events. <a href="./about">Read more</a></p>
-    </div>
+    <main class="hero">
+        <img class="large-img" src="resources/calakas-logo-bad-text.png" width="960" height="600"
+            alt="Calakas Sonoras: rock en español from Milwaukee, Wisconsin" data-i18n-attr="alt:home.logoAlt" />
+        <a class="cta" href="./contact" data-i18n="home.cta">Booking</a>
+        <h1 class="computa" data-i18n="home.seoHeading">Calakas Sonoras — Home</h1>
+        <p class="computa" data-i18n="home.seoText">The home page for CALAKAS SONORAS, an 8-piece, rock en español performing group from Milwaukee, WI that specializes in live performance events. <a href="./about">Read more</a></p>
+    </main>
+    <script src="resources/i18n.js"></script>
 </body>
 
 </html>
